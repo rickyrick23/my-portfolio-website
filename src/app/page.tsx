@@ -1,103 +1,90 @@
-import Image from "next/image";
+'use client';
+
+import { Zap } from 'lucide-react';
+import { TypeAnimation } from 'react-type-animation';
+import Link from 'next/link';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const skills = ['Python', 'Java', 'React.js', 'Next.js', 'Node.js', 'AWS', 'Docker', 'SQL', 'System Design', 'API Integration', 'Cloud Computing', 'Data Analytics', 'OOP', 'DSA'];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <main className="bg-black text-slate-200 font-sans">
+      <header className="fixed top-0 left-0 w-full bg-black bg-opacity-80 backdrop-blur-sm z-50">
+        <div className="max-w-5xl mx-auto px-8 py-4 flex justify-between items-center">
+          <Link href="/" className="text-2xl font-bold text-yellow-400">Rohit M.</Link>
+          <nav className="hidden md:flex space-x-6 text-lg">
+            <Link href="/" className="hover:text-yellow-400 transition-colors">Home</Link>
+            <Link href="/experience" className="hover:text-yellow-400 transition-colors">Experience</Link>
+            <Link href="/projects" className="hover:text-yellow-400 transition-colors">Projects</Link>
+            <Link href="/certifications" className="hover:text-yellow-400 transition-colors">Certifications</Link>
+            <a href="mailto:rohitmukherjee696@gmail.com" className="hover:text-yellow-400 transition-colors">Contact</a>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </header>
+
+      <div className="max-w-5xl mx-auto p-8 pt-32">
+        {/* --- HERO SECTION --- */}
+        <section className="text-center py-20">
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">
+              Hello, I'm Rohit
+            </span>
+            <br />
+            <TypeAnimation
+              sequence={[
+                'An AI Developer', 1000,
+                'A Full-Stack Engineer', 1000,
+                'A Problem Solver', 1000,
+              ]}
+              wrapper="span"
+              speed={50}
+              repeat={Infinity}
+              className="text-slate-300"
+            />
+          </h1>
+          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-8">
+            I build intelligent, scalable applications that solve real-world problems.
+          </p>
+        </section>
+
+        {/* --- ABOUT ME SECTION --- */}
+        <section className="mb-20 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-yellow-400">About Me</h2>
+          <p className="text-slate-300 leading-relaxed text-lg max-w-3xl mx-auto">
+            I am a Computer Science student with a strong foundation in data structures, algorithms, and system design. My experience includes developing scalable applications, cloud deployment, and creating real-time solutions. I'm passionate about solving complex problems, writing clean, efficient code, and contributing to impactful projects in fast-paced environments.
+          </p>
+        </section>
+
+        {/* --- SKILLS SECTION --- */}
+        <section className="mb-20 text-center">
+          <h2 className="text-4xl font-bold mb-8 text-yellow-400">Core Skills</h2>
+          <div className="flex flex-wrap gap-4 justify-center">
+            {skills.map(skill => (
+              <div key={skill} className="bg-gray-900 border border-gray-800 rounded-lg px-6 py-3 flex items-center gap-3 transition-all hover:border-yellow-400 hover:-translate-y-1">
+                <Zap className="text-yellow-400" size={20} />
+                <span className="font-semibold text-lg">{skill}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* --- CALL TO ACTION SECTION --- */}
+        <section className="text-center">
+            <h2 className="text-4xl font-bold mb-4">Ready to Dive Deeper?</h2>
+            <p className="text-slate-400 mb-8 text-lg">
+                Explore my professional experience, browse my projects, or check out my certifications.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+                <Link href="/experience" className="inline-block bg-gray-800 text-yellow-400 font-bold text-lg px-8 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                    View Experience
+                </Link>
+                <Link href="/projects" className="inline-block bg-yellow-400 text-black font-bold text-lg px-8 py-3 rounded-lg hover:bg-yellow-500 transition-colors">
+                    View My Work
+                </Link>
+            </div>
+        </section>
+
+      </div>
+    </main>
   );
 }
